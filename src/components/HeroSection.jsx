@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, Mail } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Download, Mail } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { PortraitFrame } from './PortraitFrame';
 import './HeroSection.css';
@@ -78,6 +78,15 @@ export function HeroSection() {
               >
                 <Mail size={16} strokeWidth={1.85} aria-hidden="true" />
                 <span>Email Me</span>
+              </a>
+
+              <a
+                href={PROFILE.resumePath}
+                className="btn-secondary hero-cta-secondary"
+                download="V-Ravindranath-Resume.pdf"
+              >
+                <Download size={16} strokeWidth={1.85} aria-hidden="true" />
+                <span>Download Resume</span>
               </a>
             </motion.div>
           </motion.div>
