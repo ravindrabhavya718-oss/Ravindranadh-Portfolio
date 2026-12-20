@@ -2,10 +2,12 @@
   position: fixed;
   z-index: 120;
   inset: 0;
+  inline-size: 100vw;
+  block-size: 100vh;
+  block-size: 100dvh;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-  min-block-size: 100vh;
-  min-block-size: 100svh;
+  min-block-size: 0;
   padding: clamp(1.25rem, 3.5vw, 3rem) var(--gutter);
   overflow: hidden;
   isolation: isolate;
@@ -383,6 +385,7 @@
   .gateway-stage {
     inline-size: min(82vw, 28rem);
     block-size: min(52vh, 26rem);
+    min-block-size: 0;
   }
 
   .gateway-emblem {
@@ -395,6 +398,21 @@
 
   .gateway-intro-bottom {
     align-items: flex-end;
+  }
+}
+
+@media (max-height: 34rem) {
+  .gateway-intro {
+    padding-block: max(0.5rem, env(safe-area-inset-top)) max(0.5rem, env(safe-area-inset-bottom));
+  }
+
+  .gateway-stage {
+    block-size: min(48vh, 26rem);
+    min-block-size: 0;
+  }
+
+  .gateway-intro-bottom {
+    padding-block-start: 0.5rem;
   }
 }
 
