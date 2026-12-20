@@ -1,0 +1,253 @@
+.portrait-figure {
+  margin: 0;
+  width: 100%;
+  max-inline-size: 27rem;
+  margin-inline: auto;
+}
+
+.portrait-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  background: linear-gradient(160deg, #161a18 0%, #0d100f 100%);
+  border: 1px solid var(--rule-dark-strong);
+  padding: 0.75rem;
+  overflow: hidden;
+}
+
+.portrait-corner {
+  position: absolute;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.portrait-corner--tl {
+  inset-block-start: -1px;
+  inset-inline-start: -1px;
+  border-block-start: 2px solid var(--accent-lime);
+  border-inline-start: 2px solid var(--accent-lime);
+}
+
+.portrait-corner--tr {
+  inset-block-start: -1px;
+  inset-inline-end: -1px;
+  border-block-start: 2px solid var(--accent-lime);
+  border-inline-end: 2px solid var(--accent-lime);
+}
+
+.portrait-corner--bl {
+  inset-block-end: -1px;
+  inset-inline-start: -1px;
+  border-block-end: 2px solid var(--accent-lime);
+  border-inline-start: 2px solid var(--accent-lime);
+}
+
+.portrait-corner--br {
+  inset-block-end: -1px;
+  inset-inline-end: -1px;
+  border-block-end: 2px solid var(--accent-lime);
+  border-inline-end: 2px solid var(--accent-lime);
+}
+
+.portrait-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-editorial), transform 0.8s var(--ease-editorial);
+}
+
+.portrait-image.is-loaded {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .portrait-frame:hover .portrait-image.is-loaded {
+    transform: scale(1.02);
+  }
+}
+
+.portrait-placeholder {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 35%, rgba(95, 212, 200, 0.08), transparent 62%),
+    linear-gradient(180deg, #151918 0%, #0d100f 100%);
+  display: grid;
+  place-items: center;
+  color: var(--ink-ivory);
+  overflow: hidden;
+}
+
+.portrait-placeholder-glow {
+  position: absolute;
+  inset-block-start: 18%;
+  inline-size: 13rem;
+  block-size: 13rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(199, 232, 100, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.portrait-hologram {
+  position: absolute;
+  inset-block-start: 16%;
+  inset-inline-start: 50%;
+  inline-size: min(74%, 17rem);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  transform: translateX(-50%);
+  perspective: 700px;
+  pointer-events: none;
+}
+
+.portrait-orbit {
+  position: absolute;
+  inline-size: 88%;
+  block-size: 32%;
+  border: 1px solid rgba(95, 212, 200, 0.52);
+  border-radius: 50%;
+  transform: rotateX(68deg) rotateZ(-24deg);
+  transform-style: preserve-3d;
+}
+
+.portrait-orbit--one {
+  animation: portraitOrbitA 20s linear infinite;
+}
+
+.portrait-orbit--two {
+  inline-size: 73%;
+  block-size: 28%;
+  border-color: rgba(199, 232, 100, 0.55);
+  transform: rotateX(68deg) rotateZ(52deg);
+  animation: portraitOrbitB 26s linear infinite;
+}
+
+.portrait-orbit-core {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 5.5rem;
+  aspect-ratio: 1;
+  color: var(--accent-lime);
+  border: 1px solid rgba(199, 232, 100, 0.48);
+  background:
+    radial-gradient(circle, rgba(95, 212, 200, 0.17), rgba(11, 13, 12, 0.88) 72%);
+  box-shadow:
+    0 0 2.5rem rgba(95, 212, 200, 0.12),
+    inset 0 0 1.5rem rgba(199, 232, 100, 0.08);
+  transform: translateZ(24px) rotateY(-8deg);
+}
+
+@keyframes portraitOrbitA {
+  from {
+    transform: rotateX(68deg) rotateZ(-24deg);
+  }
+  to {
+    transform: rotateX(68deg) rotateZ(336deg);
+  }
+}
+
+@keyframes portraitOrbitB {
+  from {
+    transform: rotateX(68deg) rotateZ(52deg);
+  }
+  to {
+    transform: rotateX(68deg) rotateZ(-308deg);
+  }
+}
+
+.portrait-arch-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.portrait-placeholder-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  margin-block-start: 7.5rem;
+  text-shadow: 0 2px 14px rgba(11, 13, 12, 0.8);
+}
+
+.portrait-placeholder-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-teal-light);
+}
+
+.portrait-placeholder-monogram {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 6vw, 4.75rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 0.95;
+  color: var(--ink-ivory);
+  margin-block: 0.25rem;
+}
+
+.portrait-placeholder-name {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: var(--ink-ivory-muted);
+}
+
+.portrait-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block-start: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-ivory-muted);
+}
+
+.portrait-caption-year {
+  color: var(--ink-ivory-subtle);
+}
+
+@media (max-width: 30rem) {
+  .portrait-placeholder-center {
+    margin-block-start: 5.5rem;
+    padding: 1rem;
+  }
+
+  .portrait-orbit-core {
+    inline-size: 4.5rem;
+  }
+
+  .portrait-orbit-core svg {
+    inline-size: 2.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-orbit--one,
+  .portrait-orbit--two {
+    animation: none;
+  }
+}
+
+@media (max-width: 56rem) {
+  .portrait-figure {
+    max-inline-size: 21rem;
+  }
+}

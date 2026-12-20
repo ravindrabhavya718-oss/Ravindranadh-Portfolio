@@ -1,0 +1,264 @@
+.projects-section {
+  border-block-end: 1px solid var(--rule-light);
+}
+
+.projects-header {
+  max-inline-size: 46rem;
+  margin-block-end: clamp(2.5rem, 5vw, 4rem);
+}
+
+.projects-intro {
+  max-inline-size: 38rem;
+  margin-block-start: 1.25rem;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--ink-obsidian-muted);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  perspective: 1200px;
+}
+
+@media (min-width: 42rem) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 68rem) {
+  .projects-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.project-card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  min-inline-size: 0;
+  min-block-size: 28rem;
+  padding: clamp(1.25rem, 2.2vw, 1.75rem);
+  overflow: hidden;
+  color: var(--ink-ivory);
+  background:
+    radial-gradient(circle at 88% 18%, rgba(95, 212, 200, 0.1), transparent 34%),
+    linear-gradient(155deg, var(--bg-obsidian-elevated), var(--bg-obsidian));
+  border: 1px solid var(--rule-dark-strong);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.45s var(--ease-editorial),
+    border-color 0.35s ease,
+    box-shadow 0.45s var(--ease-editorial);
+}
+
+.project-card::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: '';
+  opacity: 0.32;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(244, 240, 230, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 240, 230, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(145deg, black, transparent 72%);
+}
+
+.project-card::after {
+  position: absolute;
+  z-index: 1;
+  inset-block: -40%;
+  inset-inline-start: -60%;
+  inline-size: 32%;
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(244, 240, 230, 0.1),
+    transparent
+  );
+  transform: rotate(20deg) translateX(-120%);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-card:hover,
+  .project-card:focus-visible {
+    transform: translateY(-6px) rotateX(1.5deg) rotateY(-1deg);
+    border-color: rgba(95, 212, 200, 0.48);
+    box-shadow: 0 24px 55px rgba(11, 13, 12, 0.2);
+  }
+
+  .project-card:hover::after,
+  .project-card:focus-visible::after {
+    opacity: 1;
+    transform: rotate(20deg) translateX(580%);
+    transition:
+      opacity 0.2s ease,
+      transform 0.85s var(--ease-editorial);
+  }
+}
+
+.project-card-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.project-index {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: var(--accent-lime);
+}
+
+.project-type {
+  padding: 0.3rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-ivory-muted);
+  border: 1px solid var(--rule-dark);
+}
+
+.project-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-block-size: 12.5rem;
+  margin-block: 0.85rem 1.2rem;
+  overflow: hidden;
+  perspective: 700px;
+  background:
+    radial-gradient(circle, rgba(95, 212, 200, 0.09), transparent 58%),
+    linear-gradient(140deg, rgba(244, 240, 230, 0.035), transparent 62%);
+  border-block: 1px solid var(--rule-dark);
+}
+
+.project-visual::before,
+.project-visual::after {
+  position: absolute;
+  inline-size: 9rem;
+  block-size: 9rem;
+  content: '';
+  border: 1px solid rgba(95, 212, 200, 0.17);
+  transform: rotate(45deg) rotateX(58deg);
+  transition: transform 0.6s var(--ease-editorial), border-color 0.3s ease;
+}
+
+.project-visual::after {
+  inline-size: 6rem;
+  block-size: 6rem;
+  border-color: rgba(199, 232, 100, 0.18);
+  transform: rotate(-24deg) rotateY(58deg);
+}
+
+.project-card:hover .project-visual::before,
+.project-card:focus-visible .project-visual::before {
+  transform: rotate(60deg) rotateX(58deg) translateZ(8px);
+}
+
+.project-card:hover .project-visual::after,
+.project-card:focus-visible .project-visual::after {
+  transform: rotate(-8deg) rotateY(58deg) translateZ(12px);
+}
+
+.project-orbit {
+  position: absolute;
+  inline-size: 8.5rem;
+  block-size: 3.2rem;
+  border: 1px solid rgba(95, 212, 200, 0.38);
+  border-radius: 50%;
+  transform: rotateX(68deg) rotateZ(-24deg);
+  transform-style: preserve-3d;
+}
+
+.project-orbit--two {
+  inline-size: 7rem;
+  block-size: 3rem;
+  border-color: rgba(199, 232, 100, 0.42);
+  transform: rotateX(68deg) rotateZ(52deg);
+}
+
+.project-icon-shell {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 5.25rem;
+  aspect-ratio: 1;
+  color: var(--accent-lime);
+  background: linear-gradient(145deg, rgba(95, 212, 200, 0.16), rgba(11, 13, 12, 0.88));
+  border: 1px solid rgba(199, 232, 100, 0.45);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.28),
+    inset 0 0 22px rgba(95, 212, 200, 0.09);
+  transform: translateZ(26px) rotateX(8deg) rotateY(-8deg);
+  transition: transform 0.45s var(--ease-editorial);
+}
+
+.project-card:hover .project-icon-shell,
+.project-card:focus-visible .project-icon-shell {
+  transform: translateZ(38px) rotateX(0) rotateY(0);
+}
+
+.project-visual-coordinate {
+  position: absolute;
+  inset-inline-end: 0.8rem;
+  inset-block-end: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-ivory-subtle);
+}
+
+.project-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+  transform: translateZ(18px);
+}
+
+.project-title {
+  max-inline-size: 20ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 1.3rem + 0.85vw, 2.05rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ink-ivory);
+}
+
+.project-description {
+  max-inline-size: 38ch;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--ink-ivory-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card,
+  .project-card::after,
+  .project-visual::before,
+  .project-visual::after,
+  .project-icon-shell {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .project-card {
+    border: 1px solid CanvasText;
+  }
+}

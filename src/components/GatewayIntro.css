@@ -1,0 +1,414 @@
+.gateway-intro {
+  position: fixed;
+  z-index: 120;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+  padding: clamp(1.25rem, 3.5vw, 3rem) var(--gutter);
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--ink-ivory);
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(17, 94, 89, 0.18), transparent 42%),
+    var(--bg-obsidian);
+}
+
+.gateway-intro::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: '';
+  opacity: 0.5;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(244, 240, 230, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 240, 230, 0.04) 1px, transparent 1px);
+  background-size: 4.5rem 4.5rem;
+  mask-image: radial-gradient(ellipse, black, transparent 78%);
+}
+
+.gateway-smoke {
+  position: absolute;
+  z-index: 0;
+  inset: -28%;
+  opacity: 0.62;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 32% 53%, rgba(95, 212, 200, 0.17), transparent 36%),
+    radial-gradient(ellipse at 68% 47%, rgba(199, 232, 100, 0.13), transparent 32%),
+    radial-gradient(ellipse at 50% 70%, rgba(244, 240, 230, 0.08), transparent 42%);
+  filter: blur(2.5rem);
+  animation: gatewaySmokeDrift 7s ease-in-out infinite alternate;
+}
+
+.gateway-smoke::after {
+  position: absolute;
+  inset: 18% 8%;
+  content: '';
+  opacity: 0.72;
+  background:
+    radial-gradient(ellipse at 20% 65%, rgba(95, 212, 200, 0.19), transparent 30%),
+    radial-gradient(ellipse at 82% 30%, rgba(244, 240, 230, 0.1), transparent 34%);
+  filter: blur(3.2rem);
+  animation: gatewaySmokeDrift 9s ease-in-out infinite alternate-reverse;
+}
+
+.gateway-intro-top,
+.gateway-intro-bottom {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.gateway-intro-top {
+  color: var(--ink-ivory-muted);
+}
+
+.gateway-intro-top span:last-child {
+  color: var(--accent-teal-light);
+}
+
+.gateway-stage {
+  position: relative;
+  align-self: center;
+  justify-self: center;
+  inline-size: min(74vw, 52rem);
+  block-size: min(62vh, 34rem);
+  min-block-size: 18rem;
+  z-index: 1;
+  perspective: 1300px;
+}
+
+.gateway-data-streams {
+  position: absolute;
+  z-index: 1;
+  inset: -5%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gateway-data-stream {
+  position: absolute;
+  display: block;
+  font-family: var(--font-mono);
+  font-size: clamp(0.58rem, 0.8vw, 0.72rem);
+  letter-spacing: 0.16em;
+  color: var(--accent-teal-light);
+  text-shadow: 0 0 0.8rem rgba(95, 212, 200, 0.8);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.gateway-aperture {
+  position: absolute;
+  z-index: 0;
+  inset: 9% 12%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, transparent 49.8%, rgba(199, 232, 100, 0.16) 50%, transparent 50.2%),
+    radial-gradient(ellipse at 50% 50%, rgba(95, 212, 200, 0.14), transparent 68%);
+}
+
+.gateway-aperture-glow {
+  position: absolute;
+  inline-size: 45%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(199, 232, 100, 0.2), transparent 70%);
+  filter: blur(1.5rem);
+}
+
+.gateway-scanline {
+  position: absolute;
+  inset-inline: 8%;
+  inset-block-start: 50%;
+  block-size: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-teal-light), transparent);
+  box-shadow: 0 0 1.25rem rgba(95, 212, 200, 0.8);
+  transform-origin: center;
+  animation: gatewayScan 1.5s ease-in-out infinite alternate;
+}
+
+.gateway-emblem {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 5.25rem;
+  aspect-ratio: 1;
+  color: var(--accent-lime);
+  border: 1px solid rgba(199, 232, 100, 0.5);
+  background: rgba(11, 13, 12, 0.74);
+  box-shadow:
+    0 0 2.5rem rgba(95, 212, 200, 0.15),
+    inset 0 0 1.25rem rgba(199, 232, 100, 0.08);
+  transform: translateZ(28px);
+}
+
+.gateway-frame {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid rgba(244, 240, 230, 0.42);
+  box-shadow:
+    inset 0 0 0 0.65rem rgba(11, 13, 12, 0.6),
+    0 0 3rem rgba(95, 212, 200, 0.06);
+  transform-style: preserve-3d;
+}
+
+.gateway-door {
+  position: absolute;
+  inset-block: 0;
+  inline-size: 50%;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgba(26, 30, 28, 0.98), rgba(11, 13, 12, 0.98)),
+    var(--bg-obsidian);
+  border-color: rgba(244, 240, 230, 0.26);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.gateway-door--left {
+  inset-inline-start: 0;
+  border-inline-end: 1px solid rgba(199, 232, 100, 0.5);
+  transform-origin: left center;
+}
+
+.gateway-door--right {
+  inset-inline-end: 0;
+  border-inline-start: 1px solid rgba(199, 232, 100, 0.5);
+  transform-origin: right center;
+}
+
+.gateway-door::before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  opacity: 0.5;
+  background-image:
+    linear-gradient(rgba(244, 240, 230, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 240, 230, 0.07) 1px, transparent 1px);
+  background-size: 2rem 2rem;
+  mask-image: linear-gradient(145deg, black, transparent 75%);
+}
+
+.gateway-door::after {
+  position: absolute;
+  inset-block: 8%;
+  inline-size: 1px;
+  content: '';
+  background: linear-gradient(transparent, rgba(95, 212, 200, 0.52), transparent);
+}
+
+.gateway-door--left::after {
+  inset-inline-end: 12%;
+}
+
+.gateway-door--right::after {
+  inset-inline-start: 12%;
+}
+
+.gateway-door-panel {
+  position: absolute;
+  inset: 8%;
+  border: 1px solid rgba(244, 240, 230, 0.14);
+  transform: translateZ(12px);
+}
+
+.gateway-door-panel::before,
+.gateway-door-panel::after {
+  position: absolute;
+  inset-inline-start: 50%;
+  inline-size: 0.45rem;
+  aspect-ratio: 1;
+  content: '';
+  border: 1px solid rgba(199, 232, 100, 0.55);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.gateway-door-panel::before {
+  inset-block-start: 1rem;
+}
+
+.gateway-door-panel::after {
+  inset-block-end: 1rem;
+}
+
+.gateway-frame-corner {
+  position: absolute;
+  z-index: 2;
+  inline-size: 0.85rem;
+  block-size: 0.85rem;
+  border-color: var(--accent-lime);
+}
+
+.gateway-frame-corner--tl {
+  inset-block-start: -1px;
+  inset-inline-start: -1px;
+  border-block-start: 2px solid;
+  border-inline-start: 2px solid;
+}
+
+.gateway-frame-corner--tr {
+  inset-block-start: -1px;
+  inset-inline-end: -1px;
+  border-block-start: 2px solid;
+  border-inline-end: 2px solid;
+}
+
+.gateway-frame-corner--bl {
+  inset-block-end: -1px;
+  inset-inline-start: -1px;
+  border-block-end: 2px solid;
+  border-inline-start: 2px solid;
+}
+
+.gateway-frame-corner--br {
+  inset-block-end: -1px;
+  inset-inline-end: -1px;
+  border-block-end: 2px solid;
+  border-inline-end: 2px solid;
+}
+
+.gateway-intro-bottom {
+  align-items: flex-end;
+  padding-block-start: 1rem;
+}
+
+.gateway-intro-copy {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.gateway-intro-kicker {
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  color: var(--accent-teal-light);
+}
+
+.gateway-intro-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.8vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+}
+
+.gateway-intro-status {
+  font-size: 0.78rem;
+  color: var(--ink-ivory-muted);
+}
+
+.gateway-skip {
+  min-block-size: 2.5rem;
+  padding: 0.5rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-ivory-muted);
+  background: rgba(244, 240, 230, 0.04);
+  border: 1px solid var(--rule-dark-strong);
+  border-radius: var(--radius-sharp);
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.gateway-skip:hover {
+  color: var(--accent-lime);
+  border-color: var(--accent-lime);
+  background-color: var(--accent-lime-muted);
+}
+
+.gateway-progress {
+  position: absolute;
+  z-index: 3;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 2px;
+  background: linear-gradient(90deg, var(--accent-teal-light), var(--accent-lime));
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: gatewayProgress 1.75s var(--ease-editorial) forwards;
+}
+
+@keyframes gatewayScan {
+  from {
+    opacity: 0.35;
+    transform: translateY(-4rem) scaleX(0.65);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(4rem) scaleX(1);
+  }
+}
+
+@keyframes gatewayProgress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes gatewaySmokeDrift {
+  from {
+    transform: translate3d(-2%, 2%, 0) scale(0.96);
+  }
+  to {
+    transform: translate3d(2%, -2%, 0) scale(1.05);
+  }
+}
+
+@media (max-width: 34rem) {
+  .gateway-intro-top,
+  .gateway-intro-bottom {
+    font-size: 0.58rem;
+  }
+
+  .gateway-stage {
+    inline-size: min(82vw, 28rem);
+    block-size: min(52vh, 26rem);
+  }
+
+  .gateway-emblem {
+    inline-size: 4.25rem;
+  }
+
+  .gateway-emblem svg {
+    inline-size: 2rem;
+  }
+
+  .gateway-intro-bottom {
+    align-items: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gateway-scanline,
+  .gateway-progress,
+  .gateway-smoke,
+  .gateway-smoke::after {
+    animation: none;
+    transform: none;
+  }
+
+  .gateway-door,
+  .gateway-skip {
+    transition: none;
+  }
+}
